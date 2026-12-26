@@ -1,11 +1,6 @@
 name: Sync Plaud to Notion
 
 on:
-  schedule:
-    # Run twice daily at 00:00 and 12:00 America/Chicago (06:00 and 18:00 UTC while on CST)
-    - cron: "0 6 * * *"
-    - cron: "0 18 * * *"
-  
   # Allow manual triggering
   workflow_dispatch:
     inputs:

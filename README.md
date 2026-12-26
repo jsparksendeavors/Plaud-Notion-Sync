@@ -1,14 +1,13 @@
 # Plaud → Notion Sync
 
-Automatically sync your Plaud.ai recordings to your Notion "Notes" database in Ultimate Brain.
+Sync your Plaud.ai recordings to your Notion "Notes" database in Ultimate Brain.
 
 ## Features
 
-- 🔄 Automatically syncs new Plaud recordings to Notion every hour
 - 📝 Transfers: Recording Title, Date/Time, and AI Summary
 - 🚫 Avoids duplicates by tracking synced recordings
 - 🤖 Runs via GitHub Actions (no server needed!)
-- ⚡ Can be manually triggered anytime
+- ⚡ Can be triggered manually from the Actions tab
 
 ---
 
@@ -89,15 +88,11 @@ Make sure your "Notes" database has these properties:
 
 1. In your forked repository, go to the **"Actions"** tab
 2. Click **"I understand my workflows, go ahead and enable them"**
-3. The sync will now run automatically every hour!
+3. The workflow can now be run manually from the Actions tab.
 
 ---
 
 ## Usage
-
-### Automatic Sync
-- The sync runs automatically **every hour** via GitHub Actions
-- New recordings from Plaud will appear in your Notion database
 
 ### Manual Sync
 To trigger a sync immediately:
@@ -126,21 +121,6 @@ Plaud Recording → Notion Page
 ---
 
 ## Customization
-
-### Change Sync Frequency
-
-Edit `.github/workflows/sync.yml` and change the cron schedule:
-
-```yaml
-schedule:
-  # Run every hour
-  - cron: '0 * * * *'
-  
-  # Other options:
-  # Every 30 minutes: '*/30 * * * *'
-  # Every 6 hours: '0 */6 * * *'
-  # Once a day at 9am: '0 9 * * *'
-```
 
 ### Adjust Property Names
 
@@ -191,7 +171,7 @@ properties: {
 ## Technical Details
 
 **How it works:**
-1. GitHub Actions runs the script on schedule
+1. GitHub Actions runs the script when the workflow is triggered manually
 2. Puppeteer (headless browser) logs into web.plaud.ai
 3. Scrapes recording titles, dates, and summaries
 4. Compares against local sync history to avoid duplicates
