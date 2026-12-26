@@ -3,7 +3,7 @@
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                         GITHUB ACTIONS                          │
-│                   (Runs every hour automatically)               │
+│              (Runs when triggered manually)                     │
 └────────────────────────────┬────────────────────────────────────┘
                              │
                              ▼
@@ -43,7 +43,7 @@
 
 ## Data Flow
 
-1. **GitHub Actions** triggers on schedule (every hour)
+1. **GitHub Actions** triggers when the workflow is run manually
 2. **Puppeteer** launches headless Chrome browser
 3. Script logs into **web.plaud.ai** with your credentials
 4. **Scrapes recordings** (title, date, summary)
@@ -61,6 +61,5 @@
 
 ## Customization Points
 
-1. **Sync Frequency**: Edit `.github/workflows/sync.yml` cron schedule
-2. **Property Mapping**: Edit `src/index.js` Notion properties section
-3. **Data Extraction**: Modify `src/index.js` Puppeteer selectors if Plaud changes their UI
+1. **Property Mapping**: Edit `src/index.js` Notion properties section
+2. **Data Extraction**: Modify `src/index.js` Puppeteer selectors if Plaud changes their UI

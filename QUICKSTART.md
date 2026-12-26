@@ -56,12 +56,11 @@ Ensure your database has these properties:
 
 ## 🎉 You're Done!
 
-Your Plaud recordings will now automatically sync to Notion every hour.
+You can run the Plaud → Notion sync manually from the Actions tab whenever you need it.
 
 ### What's Next?
 
 - Check the Actions tab to see sync logs
-- Adjust the sync frequency in `.github/workflows/sync.yml` if needed
 - Customize property mappings in `src/index.js` if needed
 
 ---
